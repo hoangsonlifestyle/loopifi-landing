@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --color-loopifi-cream: #f5efe4;
+  --color-loopifi-muted: #a9a29a;
+  --color-loopifi-violet: #a855f7;
+  --color-loopifi-cyan: #22d3ee;
+  --color-loopifi-pink: #f472b6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color: #f5efe4;
+  background: #000000;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  letter-spacing: 0;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    linear-gradient(180deg, #000 0%, #050407 44%, #000 100%);
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: #000;
+  background: #f5efe4;
+}
+
+.hero-atmosphere {
+  background:
+    linear-gradient(105deg, rgba(168, 85, 247, 0.2), transparent 34%),
+    linear-gradient(252deg, rgba(34, 211, 238, 0.12), transparent 32%),
+    linear-gradient(180deg, #050307 0%, #000 76%);
+}
+
+.noise-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 78%, transparent);
+}
+
+.section-glow {
+  position: absolute;
+  left: 50%;
+  width: min(980px, 86vw);
+  height: 280px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.18), rgba(34, 211, 238, 0.08), transparent);
+  filter: blur(70px);
+  opacity: 0.9;
+}
+
+.footer-radiance {
+  position: absolute;
+  inset: auto 0 0;
+  height: 70%;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent, rgba(168, 85, 247, 0.08)),
+    linear-gradient(100deg, transparent, rgba(244, 114, 182, 0.08), transparent);
+}
+
+.glow-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
+    rgba(5, 5, 7, 0.78);
+  backdrop-filter: blur(22px);
+}
+
+.glow-panel::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(130deg, rgba(168, 85, 247, 0.18), transparent 44%, rgba(34, 211, 238, 0.12));
+}
+
+.feature-card {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#070708, #070708) padding-box,
+    linear-gradient(135deg, rgba(168, 85, 247, 0.95), rgba(244, 114, 182, 0.35), rgba(34, 211, 238, 0.65)) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 26px 90px rgba(0, 0, 0, 0.58);
+}
+
+.feature-card::before {
+  position: absolute;
+  inset: 1px;
+  content: "";
+  border-radius: 7px;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 42%),
+    linear-gradient(135deg, rgba(168, 85, 247, 0.12), transparent 55%);
+}
+
+.feature-card-blur {
+  position: absolute;
+  inset: 16% 8% auto;
+  height: 120px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.32), rgba(34, 211, 238, 0.16), rgba(244, 114, 182, 0.18));
+  filter: blur(46px);
+  opacity: 0.95;
+}
+
+.benefit-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.018)),
+    #070708;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 640px) {
+  .noise-layer {
+    background-size: 48px 48px;
+  }
+}
